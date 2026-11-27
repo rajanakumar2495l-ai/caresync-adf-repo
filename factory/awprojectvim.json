@@ -1,0 +1,16 @@
+{
+	"name": "awprojectvim",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "2a9153bb-5fde-4ce0-8e5a-829a9a236b93",
+		"tenantId": "aa97522c-37b0-4464-8fb4-e9f287a70689"
+	}
+}
