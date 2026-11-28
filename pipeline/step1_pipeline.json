@@ -57,13 +57,7 @@
 								"secureOutput": false,
 								"secureInput": false
 							},
-							"userProperties": [
-								{
-									"name": "",
-									"value": ""
-								},
-								null
-							],
+							"userProperties": [],
 							"typeProperties": {
 								"variableName": "test",
 								"value": {
