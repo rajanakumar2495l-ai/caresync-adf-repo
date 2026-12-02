@@ -99,7 +99,7 @@
 									{
 										"type": "Query",
 										"text": {
-											"value": "insert into ctrl.audit_log (adf_run_id,table_id,stage,status,start_time)\nvalues('a1',@{item().table_id},'source_to_silver','in_progress',sysutcdatetime())",
+											"value": "insert into ctrl.audit_log (adf_run_id,table_id,stage,status,start_time)\nvalues(@{pipeline().parameters.adf_run_id},@{item().table_id},'source_to_silver','in_progress',sysutcdatetime())",
 											"type": "Expression"
 										}
 									}
@@ -133,7 +133,11 @@
 							"typeProperties": {
 								"scripts": [
 									{
-										"type": "Query"
+										"type": "Query",
+										"text": {
+											"value": "update ctrl.audit_log set status = 'Fail',end_time = sysutcdatetime where \r\nadf_run_id = @{pipeline().parameters.adf_run_id} and \r\ntable_id = @{item().table_id}",
+											"type": "Expression"
+										}
 									}
 								],
 								"scriptBlockExecutionTimeout": "02:00:00"
@@ -147,6 +151,10 @@
 			"source_system": {
 				"type": "string",
 				"defaultValue": "neon_postgres"
+			},
+			"adf_run_id": {
+				"type": "string",
+				"defaultValue": "a2"
 			}
 		},
 		"variables": {
