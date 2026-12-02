@@ -227,7 +227,7 @@
 						{
 							"type": "Query",
 							"text": {
-								"value": "update ctrl.audit_log set status = 'success',end_time = sysutcdatetime where \nadf_run_id = @{pipeline().parameters.adf_run_id} and \ntable_id = @{pipeline().parameters.table_id}",
+								"value": "update ctrl.audit_log set status = 'success',end_time = sysutcdatetime,\nrecords_written = @{activity('bronze_to_silver').output.runOutput} where \nadf_run_id = @{pipeline().parameters.adf_run_id} and \ntable_id = @{pipeline().parameters.table_id}",
 								"type": "Expression"
 							}
 						}
