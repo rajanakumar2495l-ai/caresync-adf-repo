@@ -29,7 +29,7 @@
 						"referenceName": "ds_table_id",
 						"type": "DatasetReference"
 					},
-					"firstRowOnly": true
+					"firstRowOnly": false
 				}
 			},
 			{
