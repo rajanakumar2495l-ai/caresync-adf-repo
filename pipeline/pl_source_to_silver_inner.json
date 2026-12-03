@@ -78,7 +78,7 @@
 					"source": {
 						"type": "PostgreSqlV2Source",
 						"query": {
-							"value": "select * from public.@{activity('Read table details').output.firstRow.source_table_name}",
+							"value": "select * from public.@{activity('Read table details').output.value[0].source_table_name}",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00"
