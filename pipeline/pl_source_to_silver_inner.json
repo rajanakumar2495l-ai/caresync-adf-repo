@@ -115,7 +115,7 @@
 						"parameters": {
 							"container": "landing",
 							"folder": {
-								"value": "@concat(\n    activity('Read table details').output.firstRow.source_system,\n    '/',\n        activity('Read table details').output.firstRow.source_table_name,\n        '/',\n        variables('start_time')\n\n)",
+								"value": "@concat(\n    activity('Read table details').output.value[0].source_system,\n    '/',\n        activity('Read table details').output.value[0].source_table_name,\n        '/',\n        variables('start_time')\n\n)",
 								"type": "Expression"
 							}
 						}
