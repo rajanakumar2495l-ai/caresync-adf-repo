@@ -149,11 +149,11 @@
 							"type": "Expression"
 						},
 						"source_system": {
-							"value": "@activity('Read table details').output.firstRow.source_system",
+							"value": "@activity('Read table details').output.value[0].source_system",
 							"type": "Expression"
 						},
 						"table_name": {
-							"value": "@activity('Read table details').output.firstRow.bronze_table_name",
+							"value": "@activity('Read table details').output.value[0].bronze_table_name",
 							"type": "Expression"
 						}
 					}
